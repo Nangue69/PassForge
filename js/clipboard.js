@@ -1,39 +1,23 @@
-
-/* ==========================================================
-   PORTAPAPELES
-========================================================== */
-
-/* -------------------------------
-   COPIAR TEXTO
---------------------------------*/
-
 export async function copyToClipboard(text) {
-
     if (!text) {
-
         return {
-
             success: false,
-            message: "No hay contraseña para copiar"
+            messageKey: "messages.noPassword"
         };
     }
 
     try {
-
         await navigator.clipboard.writeText(text);
 
         return {
-
             success: true,
-            message: "Contraseña copiada"
+            messageKey: "messages.copied"
         };
 
-    } catch (error) {
-
+    } catch {
         return {
-
             success: false,
-            message: "Error al copiar"
+            messageKey: "messages.copyError"
         };
     }
 }

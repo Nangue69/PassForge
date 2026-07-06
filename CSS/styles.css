@@ -772,3 +772,22 @@ input[type="range"]::-moz-range-thumb {
     width: 100%;
   }
 }
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: rgba(15, 23, 42, 0.92);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #334155;
+}
+
+[data-theme="dark"] .password__field,
+[data-theme="dark"] .history__item {
+  background: rgba(30, 41, 59, 0.75);
+}
+
+[data-theme="dark"] .icon-button,
+[data-theme="dark"] .history__copy {
+  background: #1e293b;
+  color: #f8fafc;
+}

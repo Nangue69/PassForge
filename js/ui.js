@@ -64,11 +64,11 @@ export function renderHistory(DOM, history, onCopy) {
         const copyButton = document.createElement("button");
         copyButton.classList.add("history__copy");
         copyButton.type = "button";
-        copyButton.textContent = "Copiar";
+        copyButton.textContent = onCopy.label;
         copyButton.setAttribute("aria-label", "Copiar contraseña del historial");
 
         copyButton.addEventListener("click", () => {
-            onCopy(item.password);
+            onCopy.handler(item.password);
         });
 
         listItem.appendChild(passwordText);

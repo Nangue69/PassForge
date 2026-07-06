@@ -30,6 +30,14 @@ import {
     translatePage
 } from "./i18n.js";
 
+import { translate } from "./i18n.js";
+
+import {
+    getCurrentTheme,
+    applyTheme,
+    toggleTheme
+} from "./theme.js";
+
 /* ==========================================================
    ESTADO DE LA APP
 ========================================================== */
@@ -95,7 +103,10 @@ function handleGenerate() {
 
         const history = savePasswordToHistory(password);
 
-        renderHistory(DOM, history, handleCopyFromHistory);
+        renderHistory(DOM, history, {
+            label: translate("history.copy"),
+            handler: handleCopyFromHistory
+        });
 
     } catch (error) {
         showFeedback(DOM, error.message, false);
@@ -109,13 +120,20 @@ function handleGenerate() {
 async function handleCopy() {
     const result = await copyToClipboard(currentPassword);
 
-    showFeedback(DOM, result.message, result.success);
+    showFeedback(
+        DOM,
+        translate(result.messageKey),
+        result.success
+    );
 }
-
 async function handleCopyFromHistory(password) {
     const result = await copyToClipboard(password);
 
-    showFeedback(DOM, result.message, result.success);
+    showFeedback(
+        DOM,
+        translate(result.messageKey),
+        result.success
+    );
 }
 
 /* ==========================================================
@@ -143,7 +161,10 @@ function handleSlider() {
 function handleClearHistory() {
     const history = clearHistory();
 
-    renderHistory(DOM, history, handleCopyFromHistory);
+    renderHistory(DOM, history, {
+        label: translate("history.copy"),
+        handler: handleCopyFromHistory
+    });
 
     showFeedback(DOM, "Historial eliminado", true);
 }
@@ -176,6 +197,14 @@ function addEvents() {
         "change",
         handleLanguageChange
     );
+    DOM.languageSelector.addEventListener("change", handleLanguageChange);
+    DOM.themeToggle.addEventListener("click", handleThemeToggle);
+}
+
+function handleThemeToggle() {
+    const theme = toggleTheme();
+
+    DOM.themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
 }
 
 /* ==========================================================
@@ -185,13 +214,28 @@ function addEvents() {
 function init() {
     applySettings(DOM);
 
+    const language = getCurrentLanguage();
+
+    DOM.languageSelector.value = language;
+
+    translatePage(language);
+
     addEvents();
 
     handleSlider();
 
-    renderHistory(DOM, loadHistory(), handleCopyFromHistory);
+    renderHistory(DOM, history, {
+        label: translate("history.copy"),
+        handler: handleCopyFromHistory
+    });
 
     handleGenerate();
 }
+
+const theme = getCurrentTheme();
+
+applyTheme(theme);
+
+DOM.themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
 
 init();
