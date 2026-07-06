@@ -1,8 +1,14 @@
 /* ==========================================================
-   DOM - ELEMENTOS CENTRALIZADOS
+   PASSFORGE
+   DOM.JS
+   Version 2.1.0
 ========================================================== */
 
 const DOM = {
+
+    // App controls
+    languageSelector: document.getElementById("language-selector"),
+    themeToggle: document.getElementById("theme-toggle"),
 
     // Password
     passwordOutput: document.getElementById("password-output"),

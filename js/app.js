@@ -24,6 +24,12 @@ import {
     renderHistory
 } from "./ui.js";
 
+import {
+    getCurrentLanguage,
+    saveLanguage,
+    translatePage
+} from "./i18n.js";
+
 /* ==========================================================
    ESTADO DE LA APP
 ========================================================== */
@@ -53,6 +59,20 @@ function getOptions() {
 
 function saveCurrentSettings() {
     saveSettings(getOptions());
+}
+
+/* ==========================================================
+   IDIOMA
+========================================================== */
+
+function handleLanguageChange() {
+
+    const language = DOM.languageSelector.value;
+
+    saveLanguage(language);
+
+    translatePage(language);
+
 }
 
 /* ==========================================================
@@ -152,6 +172,10 @@ function addEvents() {
     DOM.ambiguous.addEventListener("change", saveCurrentSettings);
 
     DOM.clearHistory.addEventListener("click", handleClearHistory);
+    DOM.languageSelector.addEventListener(
+        "change",
+        handleLanguageChange
+    );
 }
 
 /* ==========================================================

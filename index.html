@@ -1,24 +1,22 @@
-﻿<!DOCTYPE html>
-<html lang="es">
+﻿```html
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
 
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Password Generator | Generador de Contraseñas</title>
+  <title data-i18n="meta.title">Password Generator | Generador de Contraseñas</title>
 
-  <meta name="description"
-    content="Generador de contraseñas seguras desarrollado con HTML5, CSS3 y JavaScript Vanilla.">
+  <meta name="description" content="Generador de contraseñas seguras desarrollado con HTML5, CSS3 y JavaScript Vanilla."
+    data-i18n-content="meta.description">
 
   <meta name="theme-color" content="#2563EB">
 
   <link rel="icon" type="image/svg+xml" href="./img/key-password-svgrepo-com.svg">
-
   <link rel="stylesheet" href="./CSS/styles.css">
 
   <script type="module" src="./js/app.js" defer></script>
-
 </head>
 
 <body>
@@ -27,43 +25,45 @@
 
     <section class="generator" aria-labelledby="app-title">
 
-      <!-- ===================================================== -->
-      <!-- CABECERA -->
-      <!-- ===================================================== -->
-
       <header class="generator__header">
 
-        <img class="generator__logo" src="./img/password-management-svgrepo-com.svg" width="250px" height="80px"
-          alt="logo" aria-hidden="true">
+        <div class="generator__toolbar" aria-label="Preferencias de la aplicación">
 
-        <h1 id="app-title" class="generator__title">
+          <label class="language-control" for="language-selector">
+            <span class="sr-only" data-i18n="controls.languageLabel">Idioma</span>
 
+            <select id="language-selector" class="language-control__select" aria-label="Idioma">
+              <option value="es">ES</option>
+              <option value="en">EN</option>
+            </select>
+          </label>
+
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro"
+            data-i18n-aria="controls.themeToggle">
+            🌙
+          </button>
+
+        </div>
+
+        <img class="generator__logo" src="./img/password-management-svgrepo-com.svg" width="250" height="80" alt=""
+          aria-hidden="true">
+
+        <h1 id="app-title" class="generator__title" data-i18n="app.title">
           Password Generator
-
         </h1>
 
-        <p class="generator__subtitle">
-
+        <p class="generator__subtitle" data-i18n="app.subtitle">
           Genera contraseñas seguras directamente desde tu navegador.
-
         </p>
 
       </header>
 
-      <!-- ===================================================== -->
-      <!-- FORMULARIO -->
-      <!-- ===================================================== -->
-
       <form id="generator-form" class="generator__form" novalidate>
-
-        <!-- Contraseña -->
 
         <section class="password">
 
-          <label class="password__label" for="password-output">
-
+          <label class="password__label" for="password-output" data-i18n="password.label">
             Contraseña
-
           </label>
 
           <div class="password__field">
@@ -73,15 +73,17 @@
 
             <div class="password__actions">
 
-              <button id="toggle-password" class="icon-button" type="button" aria-label="Mostrar contraseña">
+              <button id="toggle-password" class="icon-button" type="button" aria-label="Mostrar contraseña"
+                data-i18n-aria="buttons.showPassword">
 
-                <img src="./img/eye-svgrepo-com.svg" width="15px" height="25px" alt="Mostrar contraseña">
+                <img src="./img/eye-svgrepo-com.svg" width="15" height="25" alt="">
 
               </button>
 
-              <button id="copy-password" class="icon-button" type="button" aria-label="Copiar contraseña">
+              <button id="copy-password" class="icon-button" type="button" aria-label="Copiar contraseña"
+                data-i18n-aria="buttons.copyPassword">
 
-                <img src="./img/copy-svgrepo-com.svg" width="15px" height="25px" alt="Copiar contraseña">
+                <img src="./img/copy-svgrepo-com.svg" width="15" height="25" alt="">
 
               </button>
 
@@ -91,22 +93,16 @@
 
         </section>
 
-        <!-- Longitud -->
-
         <section class="panel">
 
           <div class="panel__heading">
 
-            <label for="length">
-
+            <label for="length" data-i18n="settings.length">
               Longitud
-
             </label>
 
             <output id="length-value">
-
               20
-
             </output>
 
           </div>
@@ -115,79 +111,48 @@
 
         </section>
 
-        <!-- Opciones -->
-
         <section class="panel">
 
-          <h2 class="panel__title">
-
+          <h2 class="panel__title" data-i18n="settings.title">
             Opciones
-
           </h2>
 
           <div class="switch">
-
-            <label for="uppercase">
-
+            <label for="uppercase" data-i18n="settings.uppercase">
               Mayúsculas
-
             </label>
-
             <input id="uppercase" type="checkbox" checked>
-
           </div>
 
           <div class="switch">
-
-            <label for="lowercase">
-
+            <label for="lowercase" data-i18n="settings.lowercase">
               Minúsculas
-
             </label>
-
             <input id="lowercase" type="checkbox" checked>
-
           </div>
 
           <div class="switch">
-
-            <label for="numbers">
-
+            <label for="numbers" data-i18n="settings.numbers">
               Números
-
             </label>
-
             <input id="numbers" type="checkbox" checked>
-
           </div>
 
           <div class="switch">
-
-            <label for="symbols">
-
+            <label for="symbols" data-i18n="settings.symbols">
               Caracteres especiales
-
             </label>
-
             <input id="symbols" type="checkbox" checked>
-
           </div>
 
           <div class="switch">
-
-            <label for="ambiguous">
-
+            <label for="ambiguous" data-i18n="settings.ambiguous">
               Excluir caracteres ambiguos
-
             </label>
-
             <input id="ambiguous" type="checkbox">
-
           </div>
 
         </section>
-
-        <!-- Fortaleza -->
 
         <section class="panel">
 
@@ -195,64 +160,46 @@
 
             <div class="strength__header">
 
-              <span>
-
+              <span data-i18n="strength.title">
                 Fortaleza
-
               </span>
 
               <strong id="strength-text">
-
                 -
-
               </strong>
 
             </div>
 
             <div class="strength__bar">
-
-              <span id="strength-progress">
-              </span>
-
+              <span id="strength-progress"></span>
             </div>
 
           </div>
 
         </section>
 
-        <!-- Botón -->
-
-        <button class="button" id="generate-password" type="submit">
-
+        <button class="button" id="generate-password" type="submit" data-i18n="buttons.generate">
           Generar contraseña
-
         </button>
 
       </form>
 
-      <!-- ===================================================== -->
-      <!-- MENSAJES -->
-      <!-- ===================================================== -->
-
       <section class="messages" aria-live="polite">
-
-        <p id="feedback" class="feedback">
-        </p>
-
+        <p id="feedback" class="feedback"></p>
       </section>
-
-      <!-- ===================================================== -->
-      <!-- INFORMACIÓN -->
-      <!-- ===================================================== -->
 
       <section class="history" aria-labelledby="history-title">
 
         <div class="history__header">
-          <h2 id="history-title" class="history__title">Historial</h2>
 
-          <button id="clear-history" class="history__clear" type="button">
+          <h2 id="history-title" class="history__title" data-i18n="history.title">
+            Historial
+          </h2>
+
+          <button id="clear-history" class="history__clear" type="button" data-i18n="history.clear">
             Vaciar historial
           </button>
+
         </div>
 
         <ul id="history-list" class="history__list"></ul>
@@ -261,11 +208,9 @@
 
       <footer class="generator__footer">
 
-        <p>
-
+        <p data-i18n="footer.privacy">
           Todas las contraseñas se generan localmente en tu navegador.
           Ningún dato es enviado a Internet.
-
         </p>
 
       </footer>
