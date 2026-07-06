@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Password Generator | Generador de Contraseñas</title>
+
+  <meta name="description"
+    content="Generador de contraseñas seguras desarrollado con HTML5, CSS3 y JavaScript Vanilla.">
+
+  <meta name="theme-color" content="#2563EB">
+
+  <link rel="icon" type="image/svg+xml" href="./img/key-password-svgrepo-com.svg">
+
+  <link rel="stylesheet" href="./CSS/styles.css">
+
+  <script type="module" src="./js/app.js" defer></script>
+
+</head>
+
+<body>
+
+  <main class="app">
+
+    <section class="generator" aria-labelledby="app-title">
+
+      <!-- ===================================================== -->
+      <!-- CABECERA -->
+      <!-- ===================================================== -->
+
+      <header class="generator__header">
+
+        <img class="generator__logo" src="./img/password-management-svgrepo-com.svg" width="250px" height="80px"
+          alt="logo" aria-hidden="true">
+
+        <h1 id="app-title" class="generator__title">
+
+          Password Generator
+
+        </h1>
+
+        <p class="generator__subtitle">
+
+          Genera contraseñas seguras directamente desde tu navegador.
+
+        </p>
+
+      </header>
+
+      <!-- ===================================================== -->
+      <!-- FORMULARIO -->
+      <!-- ===================================================== -->
+
+      <form id="generator-form" class="generator__form" novalidate>
+
+        <!-- Contraseña -->
+
+        <section class="password">
+
+          <label class="password__label" for="password-output">
+
+            Contraseña
+
+          </label>
+
+          <div class="password__field">
+
+            <input id="password-output" class="password__input" type="password" readonly spellcheck="false"
+              aria-live="polite">
+
+            <div class="password__actions">
+
+              <button id="toggle-password" class="icon-button" type="button" aria-label="Mostrar contraseña">
+
+                <img src="./img/eye-svgrepo-com.svg" width="15px" height="25px" alt="Mostrar contraseña">
+
+              </button>
+
+              <button id="copy-password" class="icon-button" type="button" aria-label="Copiar contraseña">
+
+                <img src="./img/copy-svgrepo-com.svg" width="15px" height="25px" alt="Copiar contraseña">
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Longitud -->
+
+        <section class="panel">
+
+          <div class="panel__heading">
+
+            <label for="length">
+
+              Longitud
+
+            </label>
+
+            <output id="length-value">
+
+              20
+
+            </output>
+
+          </div>
+
+          <input id="length" type="range" min="6" max="64" value="20">
+
+        </section>
+
+        <!-- Opciones -->
+
+        <section class="panel">
+
+          <h2 class="panel__title">
+
+            Opciones
+
+          </h2>
+
+          <div class="switch">
+
+            <label for="uppercase">
+
+              Mayúsculas
+
+            </label>
+
+            <input id="uppercase" type="checkbox" checked>
+
+          </div>
+
+          <div class="switch">
+
+            <label for="lowercase">
+
+              Minúsculas
+
+            </label>
+
+            <input id="lowercase" type="checkbox" checked>
+
+          </div>
+
+          <div class="switch">
+
+            <label for="numbers">
+
+              Números
+
+            </label>
+
+            <input id="numbers" type="checkbox" checked>
+
+          </div>
+
+          <div class="switch">
+
+            <label for="symbols">
+
+              Caracteres especiales
+
+            </label>
+
+            <input id="symbols" type="checkbox" checked>
+
+          </div>
+
+          <div class="switch">
+
+            <label for="ambiguous">
+
+              Excluir caracteres ambiguos
+
+            </label>
+
+            <input id="ambiguous" type="checkbox">
+
+          </div>
+
+        </section>
+
+        <!-- Fortaleza -->
+
+        <section class="panel">
+
+          <div class="strength">
+
+            <div class="strength__header">
+
+              <span>
+
+                Fortaleza
+
+              </span>
+
+              <strong id="strength-text">
+
+                -
+
+              </strong>
+
+            </div>
+
+            <div class="strength__bar">
+
+              <span id="strength-progress">
+              </span>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Botón -->
+
+        <button class="button" id="generate-password" type="submit">
+
+          Generar contraseña
+
+        </button>
+
+      </form>
+
+      <!-- ===================================================== -->
+      <!-- MENSAJES -->
+      <!-- ===================================================== -->
+
+      <section class="messages" aria-live="polite">
+
+        <p id="feedback" class="feedback">
+        </p>
+
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- INFORMACIÓN -->
+      <!-- ===================================================== -->
+
+      <section class="history" aria-labelledby="history-title">
+
+        <div class="history__header">
+          <h2 id="history-title" class="history__title">Historial</h2>
+
+          <button id="clear-history" class="history__clear" type="button">
+            Vaciar historial
+          </button>
+        </div>
+
+        <ul id="history-list" class="history__list"></ul>
+
+      </section>
+
+      <footer class="generator__footer">
+
+        <p>
+
+          Todas las contraseñas se generan localmente en tu navegador.
+          Ningún dato es enviado a Internet.
+
+        </p>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>
