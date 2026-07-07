@@ -60,7 +60,10 @@ const translations = {
             title: "Historial",
             clear: "Vaciar historial",
             empty: "Todavía no hay contraseñas en el historial.",
-            copy: "Copiar"
+            copy: "Copiar",
+            showPassword: "Mostrar contraseña del historial",
+            hidePassword: "Ocultar contraseña del historial",
+            copyPassword: "Copiar contraseña del historial"
         },
 
         messages: {
@@ -126,7 +129,10 @@ const translations = {
             title: "History",
             clear: "Clear history",
             empty: "There are no passwords in the history yet.",
-            copy: "Copy"
+            copy: "Copy",
+            showPassword: "Show history password",
+            hidePassword: "Hide history password",
+            copyPassword: "Copy history password"
         },
 
         messages: {

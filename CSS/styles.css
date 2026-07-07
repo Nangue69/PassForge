@@ -791,3 +791,25 @@ input[type="range"]::-moz-range-thumb {
   background: #1e293b;
   color: #f8fafc;
 }
+
+.history__actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.history__copy img {
+  display: block;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+@media (max-width: 420px) {
+  .history__actions {
+    width: 100%;
+  }
+
+  .history__actions .history__copy {
+    flex: 1;
+  }
+}
