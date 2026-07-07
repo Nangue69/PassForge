@@ -209,6 +209,24 @@ function addEvents() {
 }
 
 /* ==========================================================
+   PWA
+========================================================== */
+
+function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) {
+        return;
+    }
+
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register("./service-worker.js")
+            .catch((error) => {
+                console.error("Service Worker registration failed:", error);
+            });
+    });
+}
+
+/* ==========================================================
    INIT
 ========================================================== */
 
@@ -228,6 +246,8 @@ function init() {
     handleSlider();
     renderCurrentHistory();
     handleGenerate();
+
+    registerServiceWorker();
 }
 
 init();
